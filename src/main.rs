@@ -22,6 +22,20 @@ struct User {
     name: String
 }
 
+enum Shape {
+    Circle(f32),
+    Rectangle(f32,f32),
+    Square(f32)
+}
+
+fn calc_area(shape: Shape) -> f32 {
+    match shape {
+        Shape::Circle(r) => std::f32::consts::PI*r*r,
+        Shape::Square(a) => a*a,
+        Shape::Rectangle(l,b ) => l*b
+    }
+}
+
 fn main() {
     // variables
     let age: i8 = 25;
@@ -99,6 +113,13 @@ fn main() {
     let u1: User = User { is_active: true, id: 3892, name: "John Doe".to_string() };
     print_user_details(u1.clone());
     println!("id: {}, name: {}, is_active: {}",u1.id, u1.name, u1.is_active);
+
+    let circle = Shape::Circle(7.0);
+    let rect = Shape::Rectangle(2.0, 3.5);
+    let sq = Shape::Square(3.0);
+    println!("Area of circle is {}", calc_area(circle));
+    println!("Area of rectangle is {}", calc_area(rect));
+    println!("Area of square is {}", calc_area(sq));
 }
 
 fn is_voter(age:i8) -> bool {
